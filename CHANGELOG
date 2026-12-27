@@ -1,3 +1,18 @@
+Version 3.1.1 (2026-12-27)
+
+### Ajouts
+* Intégration de la librairie `openspout/openspout` (branche `4.x`, compatible PHP 8.2+) dans `package/openspout/` pour l'export et la lecture de tableurs en streaming à faible empreinte mémoire
+* Déclaration du package `openspout` dans `Magepattern\Bootstrap` pour un chargement à la demande via `Bootstrap::getInstance()->load('openspout')`
+* Ajout de la classe `Magepattern\Component\Tool\ExcelTool` (`component/tool/ExcelTool.php`) :
+  * Export navigateur (`download()`, `downloadSheets()`) et sauvegarde disque (`save()`, `saveSheets()`) aux formats `.xlsx` (mono-onglet et multi-onglets) et `.csv` UTF-8 avec BOM (séparateur `;` par défaut configurable via `setCsvOptions()`)
+  * Lecture de fichiers `.xlsx` et `.csv` via `read()` avec mappage optionnel des en-têtes en clés associatives et sélection d'onglet
+  * Mise en forme tableur : en-têtes en gras personnalisables (`header_bg`, `header_color`), formats numériques par colonne (`column_formats`), largeurs de colonnes (`column_widths`) et ligne de totaux en gras (`footer_row`)
+  * Méthodes de vérification de compatibilité serveur (`getMissingXlsxExtensions()`, `getCapabilities()`, `isXlsxSupported()`) contrôlant les extensions PHP requises (`zip`/`ZipArchive`, `xml`, `xmlwriter`, `dom`) et le chargement effectif d'OpenSpout
+
+### Améliorations & Sécurité
+* Protection activée par défaut contre l'injection de formules Excel (`=`, `+`, `-`, `@`, `\t`, `\r`) dans `ExcelTool` via `setProtectFormulas()`
+* Assainissement des noms de fichiers et d'onglets dans `ExcelTool` (limite Excel de 31 caractères avec repli sur `substr()` si `mbstring` est absent), nettoyage des tampons de sortie avant l'envoi HTTP et journalisation des erreurs via `Logger::getInstance()`
+
 Version 3.1.0 (2026-11-22)
 
 ### Ajouts
