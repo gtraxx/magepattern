@@ -1,3 +1,16 @@
+Version 3.1.2 (2026-12-31)
+
+### Ajouts
+* Ajout de la classe `Magepattern\Component\Security\TotpTool` (`component/security/TotpTool.php`), implémentation agnostique PHP 8.2+ sans dépendance externe (RFC 6238 / RFC 4226 / Base32 RFC 4648) :
+  * Génération de secrets aléatoires Base32 (`generateSecret()`, 160 bits par défaut, minimum 16 octets via `random_bytes()`) et formatage par groupes de 4 caractères (`formatSecret()`)
+  * Construction d'URI standard `otpauth://totp/...` via `getProvisioningUri()` (paramètre `$issuer` vide par défaut pour rester indépendant de tout projet, omission de `issuer` si vide, neutralisation du caractère `:` et algorithme `SHA1`)
+  * Calcul et vérification des codes TOTP (`getCode()`, `verifyCode()`) avec fenêtre de tolérance configurable (`±$window` tranches de 30 s par défaut) et retour du pas de temps validé
+  * Génération et validation de codes de secours à usage unique (`generateRecoveryCodes()`, `verifyRecoveryCode()`) au format `XXXX-XXXX` sans caractères ambigus (`I`, `O`, `0`, `1`), hachés via `PasswordTool::hash()` et vérifiés via `PasswordTool::verify()`
+* Ajout de la méthode `remove(string $key): void` dans `Magepattern\Component\HTTP\Session` (`component/http/Session.php`) pour supprimer une clé unitaire en session (avec appel préalable à `ensureStarted()`)
+
+### Améliorations & Sécurité
+* Comparaison en temps constant via `hash_equals()` et protection anti-rejeu (via `$lastTimeStep`) dans `TotpTool::verifyCode()`
+
 Version 3.1.1 (2026-12-27)
 
 ### Ajouts
